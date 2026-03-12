@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Розыгрыш для беседы</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Giveaway Page</p>
+        <h1>Розыгрыш для участников беседы</h1>
+        <p class="hero-copy">
+          Собери список участников, задай приз и запусти честный случайный выбор победителей прямо на одной странице.
+        </p>
+      </section>
+
+      <section class="layout">
+        <form class="panel form-panel" id="giveaway-form">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Настройка</p>
+              <h2>Параметры розыгрыша</h2>
+            </div>
+            <div class="inline-actions">
+              <label class="button ghost upload-button" for="participants-file">Загрузить .txt/.csv</label>
+              <input id="participants-file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden />
+              <button class="button ghost" id="fill-demo" type="button">Демо-участники</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Название беседы</span>
+            <input id="conversation-name" name="conversationName" type="text" placeholder="Например, Telegram Chat #1" />
+          </label>
+
+          <label class="field">
+            <span>Что разыгрываем</span>
+            <input id="prize-name" name="prizeName" type="text" placeholder="Например, сертификат на 3000 ₽" />
+          </label>
+
+          <div class="grid-two">
+            <label class="field">
+              <span>Победителей</span>
+              <input id="winner-count" name="winnerCount" type="number" min="1" max="20" value="1" />
+            </label>
+
+            <label class="field checkbox-field">
+              <input id="dedupe" name="dedupe" type="checkbox" checked />
+              <span>Убрать дубликаты имён</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Участники</span>
+            <textarea
+              id="participants"
+              name="participants"
+              rows="12"
+              placeholder="По одному имени на строку&#10;Аня&#10;Максим&#10;Оля"
+            ></textarea>
+          </label>
+
+          <div class="stats" aria-live="polite">
+            <article class="stat-card">
+              <span id="participant-total" class="stat-value">0</span>
+              <span class="stat-label">строк в списке</span>
+            </article>
+            <article class="stat-card">
+              <span id="participant-unique" class="stat-value">0</span>
+              <span class="stat-label">уникальных участников</span>
+            </article>
+            <article class="stat-card">
+              <span id="participant-target" class="stat-value">1</span>
+              <span class="stat-label">победитель</span>
+            </article>
+          </div>
+
+          <div class="actions">
+            <button class="button primary" id="draw-button" type="submit">Запустить розыгрыш</button>
+            <button class="button" id="reset-button" type="button">Сбросить</button>
+          </div>
+        </form>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">Результат</p>
+              <h2>Победители</h2>
+            </div>
+            <button class="button ghost" id="copy-button" type="button">Скопировать</button>
+          </div>
+
+          <div class="result-stage">
+            <p class="stage-label">Случайный выбор</p>
+            <div class="confetti confetti-left" aria-hidden="true"></div>
+            <div class="confetti confetti-right" aria-hidden="true"></div>
+            <div id="spotlight" class="spotlight">Ждём запуск розыгрыша</div>
+            <p id="status" class="status">
+              Добавь список участников и нажми «Запустить розыгрыш».
+            </p>
+          </div>
+
+          <div class="result-meta">
+            <p><span>Беседа</span><strong id="result-conversation">Не указана</strong></p>
+            <p><span>Приз</span><strong id="result-prize">Не указан</strong></p>
+          </div>
+
+          <ol id="winner-list" class="winner-list" aria-live="polite"></ol>
+
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="history-heading">
+              <div>
+                <p class="section-label">Архив</p>
+                <h3 id="history-title">История розыгрышей</h3>
+              </div>
+              <button class="button ghost" id="clear-history" type="button">Очистить</button>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
